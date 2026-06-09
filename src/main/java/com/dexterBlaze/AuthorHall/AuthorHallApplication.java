@@ -1,4 +1,4 @@
-package com.db.AuthorHall;
+package com.dexterBlaze.AuthorHall;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

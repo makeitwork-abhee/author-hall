@@ -12,9 +12,10 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
     @Modifying
     @Query(value = """
             INSERT INTO author (name, gender, age, email)
-            VALUES (:author.name, :author.gender, :author.age, :author.email);
+            VALUES (:name, :gender, :age, :email);
             """, nativeQuery = true)
-    public void addAuthor(@Param("author") Author author);
-
-
+    void addAuthor(@Param("name") String name,
+                   @Param("gender") String gender,
+                   @Param("age") Integer age,
+                   @Param("email") String email);
 }
