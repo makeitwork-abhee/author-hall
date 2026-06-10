@@ -30,4 +30,16 @@ public class AuthorController {
     public Author getAuthorById(@PathVariable Long authorId){
         return authorService.getAuthorById(authorId);
     }
+
+    @DeleteMapping("/id/{authorId}")
+    @ResponseStatus(HttpStatus.OK)
+    public void deleteAuthorById(@PathVariable Long authorId){
+        authorService.deleteAuthorById(authorId);
+    }
+
+    @PatchMapping("/id/{authorId}")
+    @ResponseStatus(HttpStatus.OK)
+    public void updateAuthorById(@PathVariable Long authorId, @RequestBody AuthorDto authorDto) {
+        authorService.updateAuthorById(authorId ,authorDto);
+    }
 }

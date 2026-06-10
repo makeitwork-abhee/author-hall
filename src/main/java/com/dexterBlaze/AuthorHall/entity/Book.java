@@ -1,5 +1,7 @@
 package com.dexterBlaze.AuthorHall.entity;
 
+import com.fasterxml.jackson.annotation.JacksonInject;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -25,6 +27,6 @@ public class Book {
     private LocalDate publicationDate;
 
     @ManyToOne
-    @JsonManagedReference
+    @JsonBackReference
     private Author author;
 }

@@ -1,6 +1,7 @@
 package com.dexterBlaze.AuthorHall.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,6 +26,6 @@ public class Author {
     private String email;
 
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
-    @JsonBackReference
+    @JsonManagedReference
     private List<Book> books;
 }

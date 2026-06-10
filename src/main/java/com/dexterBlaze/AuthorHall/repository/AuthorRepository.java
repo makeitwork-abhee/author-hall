@@ -18,4 +18,11 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
                    @Param("gender") String gender,
                    @Param("age") Integer age,
                    @Param("email") String email);
+
+    @Modifying
+    @Query(value = """
+            DELETE FROM author 
+            WHERE id = :authorId
+            """, nativeQuery = true)
+    void deleteAuthor(@Param("authorId") Long authorId);
 }
