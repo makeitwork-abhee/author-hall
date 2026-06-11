@@ -1,0 +1,1 @@
+A SpringBoot backend application that stores the data of various authors and their books. It provides RESTful APIs to perform CRUD operations on authors and books.
